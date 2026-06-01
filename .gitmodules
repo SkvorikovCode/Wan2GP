@@ -1,0 +1,3 @@
+[submodule "plugins/wan2gp-telegram-notify"]
+	path = plugins/wan2gp-telegram-notify
+	url = git@github.com:SkvorikovCode/wan2gp-telegram-notify.git
