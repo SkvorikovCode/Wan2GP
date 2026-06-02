@@ -18,6 +18,11 @@ if sys.modules.get("wgp") is not sys.modules.get(__name__):
 import asyncio
 if os.name == "nt":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+# httpx does not support socks4:// proxies (set by system proxy managers like Clash/V2Ray).
+# Clear proxy env-vars so httpx (used by Gradio) does not pick them up.
+for _proxy_var in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
+    os.environ.pop(_proxy_var, None)
 if sys.platform.startswith("linux") and "NUMBA_THREADING_LAYER" not in os.environ:
     os.environ["NUMBA_THREADING_LAYER"] = "workqueue"
 from shared.asyncio_utils import silence_proactor_connection_reset
